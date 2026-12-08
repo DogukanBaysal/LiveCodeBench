@@ -127,7 +127,7 @@ def get_args():
         "--conditions",
         nargs="+",
         default=None,
-        help="Conditions (dataset splits) to evaluate in `custom_evaluator.py`: limited and/or unlimited. Default: both",
+        help="Conditions (dataset splits) to evaluate in `custom_evaluator.py`, e.g. unlimited limited_0_5. Default: all splits",
     )
     parser.add_argument("--dtype", type=str, default="bfloat16", help="Dtype for vllm")
     # Added to avoid running extra generations (it's slow for reasoning models)

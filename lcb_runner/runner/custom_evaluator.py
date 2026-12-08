@@ -44,9 +44,20 @@ def extract_code(model_output: str, lmstyle: LMStyle = None):
     return "\n".join(outputlines[indexlines[-2] + 1 : indexlines[-1]])
 
 
-DATASET_NAME = "dbaysal/ReasoningLeakageOutputs"
+DATASET_NAME = "dbaysal/ReasoningLeakage_lcb"
 DATASET_CONFIG = "lcb"
-ALL_CONDITIONS = ["limited", "unlimited"]  # split names; the `condition` column equals the split
+
+
+def available_conditions() -> list[str]:
+    """Split names of the dataset config (the `condition` column equals the split).
+
+    Read from the parquet file names (`lcb/<split>-0000x-of-0000y.parquet`) because
+    datasets<4 cannot parse this dataset's README features to list splits.
+    """
+    from huggingface_hub import HfFileSystem
+
+    files = HfFileSystem().glob(f"datasets/{DATASET_NAME}/{DATASET_CONFIG}/*.parquet")
+    return sorted({os.path.basename(f).split("-")[0] for f in files})
 
 
 def model_slug(model: str) -> str:
@@ -153,9 +164,10 @@ def main():
     args = get_args()
     assert args.scenario == Scenario.codegeneration, "only codegeneration is supported"
 
-    conditions = args.conditions or ALL_CONDITIONS
-    unknown = set(conditions) - set(ALL_CONDITIONS)
-    assert not unknown, f"unknown conditions {unknown}; choose from {ALL_CONDITIONS}"
+    all_conditions = available_conditions()
+    conditions = args.conditions or all_conditions
+    unknown = set(conditions) - set(all_conditions)
+    assert not unknown, f"unknown conditions {unknown}; choose from {all_conditions}"
 
     base_name = args.custom_output_save_name or "ReasoningLeakage"
     benchmark, _ = build_prompt_benchmark(args)
