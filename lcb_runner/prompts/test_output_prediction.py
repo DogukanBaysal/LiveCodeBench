@@ -1,6 +1,6 @@
 import json
 
-from anthropic import HUMAN_PROMPT, AI_PROMPT
+HUMAN_PROMPT, AI_PROMPT = "\n\nHuman:", "\n\nAssistant:"
 
 from lcb_runner.lm_styles import LMStyle
 from lcb_runner.benchmarks import TestOutputPredictionProblem

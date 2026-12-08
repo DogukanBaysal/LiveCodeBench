@@ -1,7 +1,7 @@
 import json
 
 try:
-    from anthropic import HUMAN_PROMPT, AI_PROMPT
+    HUMAN_PROMPT, AI_PROMPT = "\n\nHuman:", "\n\nAssistant:"
 except ImportError:
     HUMAN_PROMPT = None
     AI_PROMPT = None
