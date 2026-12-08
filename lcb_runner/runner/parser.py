@@ -117,6 +117,18 @@ def get_args():
         default=None,
         help="Folder name to save the custom output results (output file folder modified if None)",
     )
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        default=None,
+        help="Models to evaluate in `custom_evaluator.py` (e.g. Qwen/Qwen3.5-4B). Default: all models in the dataset",
+    )
+    parser.add_argument(
+        "--conditions",
+        nargs="+",
+        default=None,
+        help="Conditions (dataset splits) to evaluate in `custom_evaluator.py`: limited and/or unlimited. Default: both",
+    )
     parser.add_argument("--dtype", type=str, default="bfloat16", help="Dtype for vllm")
     # Added to avoid running extra generations (it's slow for reasoning models)
     parser.add_argument(
